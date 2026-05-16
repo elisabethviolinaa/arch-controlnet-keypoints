@@ -1,72 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Project Portfolio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
-
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 1.5rem; }
-.feat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: #e5e5e5;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.feat-card {
-  background: #fff;
-  padding: 1.25rem 1.25rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.feat-icon {
-  width: 36px; height: 36px;
-  border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-}
-.feat-icon i { font-size: 18px; }
-.icon-purple { background: #EEEDFE; color: #3C3489; }
-.icon-teal   { background: #E1F5EE; color: #085041; }
-.icon-amber  { background: #FAEEDA; color: #633806; }
-.feat-title { font-size: 14px; font-weight: 600; color: #111; line-height: 1.4; }
-.feat-desc  { font-size: 13px; color: #555; line-height: 1.65; flex: 1; }
-.feat-tags  { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 12px; border-top: 1px solid #f0f0f0; }
-.feat-tag   { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #f5f5f5; color: #666; }
-@media (max-width: 520px) { .feat-grid { grid-template-columns: 1fr; } }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    padding: 2rem 1.5rem;
+    max-width: 760px;
+    margin: 0 auto;
+    color: #111;
+  }
+
+  /* ── Section label ── */
+  .section-block { margin-bottom: 3rem; }
+  .block-heading {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── KEY FEATURES ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #ebebeb;
+    border: 1px solid #ebebeb;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .feat-card {
+    background: #fff;
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feat-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feat-icon i { font-size: 17px; }
+  .icon-purple { background: #EEEDFE; color: #3C3489; }
+  .icon-teal   { background: #E1F5EE; color: #085041; }
+  .icon-amber  { background: #FAEEDA; color: #633806; }
+  .feat-title  { font-size: 13px; font-weight: 600; color: #111; line-height: 1.4; }
+  .feat-desc   { font-size: 12.5px; color: #555; line-height: 1.65; flex: 1; }
+  .feat-tags   { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+  .feat-tag    { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #f5f5f5; color: #666; }
+
+  /* ── TECHNICAL ARCHITECTURE ── */
+  .tech-list { display: flex; flex-direction: column; gap: 1px; background: #ebebeb; border: 1px solid #ebebeb; border-radius: 12px; overflow: hidden; }
+  .tech-row {
+    background: #fff;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0;
+  }
+  .tech-left {
+    padding: 1.25rem 1.25rem;
+    border-right: 1px solid #ebebeb;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tech-num { font-size: 10px; font-weight: 600; color: #bbb; letter-spacing: 0.08em; }
+  .tech-name { font-size: 13px; font-weight: 600; color: #111; line-height: 1.4; }
+  .tech-right {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tech-desc { font-size: 13px; color: #555; line-height: 1.7; }
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tech-tag  { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #f5f5f5; color: #666; }
+
+  /* ── EVALUATION sub-cards ── */
+  .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .eval-card { background: #fafafa; border: 1px solid #f0f0f0; border-radius: 8px; padding: 10px 12px; }
+  .eval-card-title { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 3px; }
+  .eval-card-desc  { font-size: 12px; color: #666; line-height: 1.6; }
+
+  @media (max-width: 560px) {
+    .feat-grid { grid-template-columns: 1fr; }
+    .tech-row  { grid-template-columns: 1fr; }
+    .tech-left { border-right: none; border-bottom: 1px solid #ebebeb; }
+    .eval-grid { grid-template-columns: 1fr; }
+  }
 </style>
+</head>
+<body>
 
-<div class="feat-grid">
+  <!-- KEY FEATURES -->
+  <div class="section-block">
+    <div class="block-heading">Key Features</div>
+    <div class="feat-grid">
 
-  <div class="feat-card">
-    <div class="feat-icon icon-purple"><i class="ti ti-vector-bezier-2"></i></div>
-    <div class="feat-title">Sketch-guided generation</div>
-    <p class="feat-desc">ControlNet preserves spatial structure from input sketches, so the diffusion model stays true to the architect's intent throughout generation.</p>
-    <div class="feat-tags">
-      <span class="feat-tag">ControlNet</span>
-      <span class="feat-tag">Scribble</span>
-      <span class="feat-tag">Structural fidelity</span>
+      <div class="feat-card">
+        <div class="feat-icon icon-purple"><i class="ti ti-vector-bezier-2"></i></div>
+        <div class="feat-title">Sketch-guided generation</div>
+        <p class="feat-desc">ControlNet preserves spatial structure from input sketches, so the diffusion model stays true to the architect's intent throughout generation.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">ControlNet</span>
+          <span class="feat-tag">Scribble</span>
+          <span class="feat-tag">Structural fidelity</span>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon icon-teal"><i class="ti ti-cpu"></i></div>
+        <div class="feat-title">Consumer GPU-friendly</div>
+        <p class="feat-desc">FP16 mixed precision, memory-efficient attention, and reduced inference steps make it runnable on limited VRAM — no expensive hardware required.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">FP16</span>
+          <span class="feat-tag">Low VRAM</span>
+          <span class="feat-tag">Optimization</span>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon icon-amber"><i class="ti ti-bolt"></i></div>
+        <div class="feat-title">Near real-time rendering</div>
+        <p class="feat-desc">Images generate in seconds, enabling rapid iteration during the conceptual design phase without breaking the creative flow.</p>
+        <div class="feat-tags">
+          <span class="feat-tag">Fast inference</span>
+          <span class="feat-tag">Design iteration</span>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <div class="feat-card">
-    <div class="feat-icon icon-teal"><i class="ti ti-cpu"></i></div>
-    <div class="feat-title">Consumer GPU-friendly</div>
-    <p class="feat-desc">FP16 mixed precision, memory-efficient attention, and reduced inference steps make it runnable on limited VRAM — no expensive hardware required.</p>
-    <div class="feat-tags">
-      <span class="feat-tag">FP16</span>
-      <span class="feat-tag">Low VRAM</span>
-      <span class="feat-tag">Optimization</span>
+  <!-- TECHNICAL ARCHITECTURE -->
+  <div class="section-block">
+    <div class="block-heading">Technical Architecture</div>
+    <div class="tech-list">
+
+      <div class="tech-row">
+        <div class="tech-left">
+          <div class="tech-num">01</div>
+          <div class="tech-name">Input preprocessing</div>
+        </div>
+        <div class="tech-right">
+          <p class="tech-desc">Built a Python web scraping pipeline to collect architectural sketches and reference images from public sources. After manual curation to filter low-quality samples, all images were resized to 512 × 512 px to ensure compatibility with the diffusion model.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Web scraping</span>
+            <span class="tech-tag">Image preprocessing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-row">
+        <div class="tech-left">
+          <div class="tech-num">02</div>
+          <div class="tech-name">ControlNet conditioning</div>
+        </div>
+        <div class="tech-right">
+          <p class="tech-desc">Used ControlNet Scribble to interpret line-based sketches and preserve spatial composition during generation. The pretrained model performed well out of the box on architectural inputs, so no additional fine-tuning was needed — saving both development time and GPU resources.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">ControlNet</span>
+            <span class="tech-tag">Scribble model</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-row">
+        <div class="tech-left">
+          <div class="tech-num">03</div>
+          <div class="tech-name">Stable Diffusion inference</div>
+        </div>
+        <div class="tech-right">
+          <p class="tech-desc">After testing several diffusion models, chose Stable Diffusion v1.5 for its balance of image quality, inference speed, and hardware efficiency. Style specialization was achieved through LoRA and textual inversion, enabling architectural style control without sacrificing performance.</p>
+          <div class="tech-tags">
+            <span class="tech-tag">Stable Diffusion v1.5</span>
+            <span class="tech-tag">LoRA</span>
+            <span class="tech-tag">Textual inversion</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-row">
+        <div class="tech-left">
+          <div class="tech-num">04</div>
+          <div class="tech-name">Testing & evaluation</div>
+        </div>
+        <div class="tech-right">
+          <p class="tech-desc">A user study with 100 architects and architecture students assessed visual quality, structural fidelity, and usability. Complemented by two quantitative metrics:</p>
+          <div class="eval-grid">
+            <div class="eval-card">
+              <div class="eval-card-title">SSIM</div>
+              <p class="eval-card-desc">Measures structural similarity — edges, textures, composition. Higher = closer to the original sketch.</p>
+            </div>
+            <div class="eval-card">
+              <div class="eval-card-title">FID</div>
+              <p class="eval-card-desc">Measures realism against real architectural images. Lower = more photorealistic output.</p>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">User study</span>
+            <span class="tech-tag">SSIM</span>
+            <span class="tech-tag">FID</span>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <div class="feat-card">
-    <div class="feat-icon icon-amber"><i class="ti ti-bolt"></i></div>
-    <div class="feat-title">Near real-time rendering</div>
-    <p class="feat-desc">Images generate in seconds, enabling rapid iteration during the conceptual design phase without breaking the creative flow.</p>
-    <div class="feat-tags">
-      <span class="feat-tag">Fast inference</span>
-      <span class="feat-tag">Design iteration</span>
-    </div>
-  </div>
-
-</div>
+</body>
+</html>
